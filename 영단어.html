@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Baby English Cards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-pink-100 to-yellow-100 p-6">
+
+  <!-- Day selector -->
+  <div id="day-buttons" class="flex flex-wrap gap-2 mb-4 justify-center"></div>
+
+  <!-- Card -->
+  <div class="bg-white rounded-3xl shadow-xl p-16 text-center w-full max-w-lg">
+    <p id="day-text" class="text-sm text-gray-400 mb-2"></p>
+
+    <div id="emoji" class="text-[14rem] leading-none mb-6"></div>
+    <div id="word" class="text-6xl font-bold mb-10"></div>
+
+    <button onclick="speakWord()"
+      class="w-full mb-5 text-2xl py-5 rounded-3xl bg-blue-400 text-white shadow-lg">
+      🔊 발음 듣기
+    </button>
+
+    <button onclick="nextCard()"
+      class="w-full text-2xl py-5 rounded-3xl bg-green-400 text-white shadow-lg">
+      👉 다음 카드
+    </button>
+
+    <!-- copyright -->
+    <p class="mt-4 text-xs text-gray-300">© suuun_a</p>
+  </div>
+
+  <p class="mt-6 text-sm text-gray-500">
+    하루 3~5분, 엄마랑 같이 👶💛
+  </p>
+
+<script>
+const WORDS = [
+  { word: "cat", emoji: "🐱" },
+  { word: "dog", emoji: "🐶" },
+  { word: "duck", emoji: "🦆" },
+  { word: "cow", emoji: "🐮" },
+  { word: "pig", emoji: "🐷" },
+
+  { word: "apple", emoji: "🍎" },
+  { word: "banana", emoji: "🍌" },
+  { word: "bread", emoji: "🍞" },
+  { word: "milk", emoji: "🥛" },
+  { word: "egg", emoji: "🥚" },
+
+  { word: "car", emoji: "🚗" },
+  { word: "bus", emoji: "🚌" },
+  { word: "ball", emoji: "⚽" },
+  { word: "book", emoji: "📕" },
+  { word: "chair", emoji: "🪑" },
+
+  { word: "sun", emoji: "☀️" },
+  { word: "moon", emoji: "🌙" },
+  { word: "star", emoji: "⭐" },
+  { word: "tree", emoji: "🌳" },
+  { word: "flower", emoji: "🌼" },
+
+  { word: "hand", emoji: "✋" },
+  { word: "eye", emoji: "👀" },
+  { word: "nose", emoji: "👃" },
+  { word: "mouth", emoji: "👄" },
+  { word: "hat", emoji: "👒" },
+
+  { word: "box", emoji: "📦" },
+  { word: "clock", emoji: "⏰" },
+  { word: "phone", emoji: "📱" },
+  { word: "bed", emoji: "🛏️" },
+  { word: "fish", emoji: "🐟" },
+
+  { word: "lion", emoji: "🦁" },
+  { word: "bear", emoji: "🐻" },
+  { word: "rabbit", emoji: "🐰" },
+  { word: "monkey", emoji: "🐵" },
+  { word: "rice", emoji: "🍚" },
+
+  { word: "cake", emoji: "🎂" },
+  { word: "cookie", emoji: "🍪" },
+  { word: "ice cream", emoji: "🍦" }
+];
+
+let day = 1;
+let index = 0;
+
+function getTodayWords() {
+  return WORDS.slice((day - 1) * 5, day * 5);
+}
+
+function render() {
+  const todayWords = getTodayWords();
+  const current = todayWords[index];
+
+  document.getElementById("day-text").innerText =
+    `오늘의 카드 · ${day}일차`;
+  document.getElementById("emoji").innerText = current.emoji;
+  document.getElementById("word").innerText = current.word;
+
+  renderDayButtons();
+}
+
+function nextCard() {
+  const todayWords = getTodayWords();
+  index = (index + 1) % todayWords.length;
+  render();
+}
+
+function speakWord() {
+  const todayWords = getTodayWords();
+  const current = todayWords[index];
+  const utterance = new SpeechSynthesisUtterance(current.word);
+  utterance.lang = "en-US";
+  utterance.rate = 0.7;
+  speechSynthesis.speak(utterance);
+}
+
+function renderDayButtons() {
+  const container = document.getElementById("day-buttons");
+  container.innerHTML = "";
+
+  for (let i = 1; i <= 10; i++) {
+    const btn = document.createElement("button");
+    btn.innerText = `${i}일차`;
+    btn.className =
+      "px-3 py-1 rounded-full text-sm shadow " +
+      (day === i
+        ? "bg-purple-400 text-white"
+        : "bg-white text-gray-700");
+
+    btn.onclick = () => {
+      day = i;
+      index = 0;
+      render();
+    };
+
+    container.appendChild(btn);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
